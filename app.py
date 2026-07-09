@@ -12,18 +12,32 @@ st.write( "Track internship opportunities, "
         "compare job requirements with your current skills, " 
         "and review CPT-related reminders before applying.")
 
-st.info("Day 1 goal: load profile skills and internship data.")
+st.info("Day 2 goal: enter skills manually "
+        "and compare them with internship requirements.")
+
+
+user_skills_input = st.text_input(
+    "Enter your current skills, separated by commas",
+    "Python, pandas, Git"
+)
+
+user_skills = [
+    skill.strip().lower()
+    for skill in user_skills_input.split(",")
+    if skill.strip() != ""
+]
+
+st.write("Your skills: ", user_skills)
 
 profile_df = pd.read_csv("data/profile.csv")
 jobs_df = pd.read_csv("data/jobs.csv")
 
-st.subheader("My Current Skills")
+
+st.subheader("Saved Skills From Profile CSV")
 st.dataframe(profile_df, width = "stretch")
 
 st.subheader("Internship Opportunities")
 st.dataframe(jobs_df, width = "stretch")
-
-user_skills = profile_df["skill"].tolist()
 
 match_results = []
 
