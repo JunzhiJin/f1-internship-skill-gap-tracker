@@ -1,6 +1,8 @@
 import pandas as pd
 import streamlit as st 
 
+from utils.skill_matcher import calculate_skill_match
+
 st.set_page_config(page_title = "F-1 Internship Skill Gap Tracker", 
                    layout = "wide")
 
@@ -15,8 +17,30 @@ st.info("Day 1 goal: load profile skills and internship data.")
 profile_df = pd.read_csv("data/profile.csv")
 jobs_df = pd.read_csv("data/jobs.csv")
 
-st.subheader = ("My Current Skills")
+st.subheader("My Current Skills")
 st.dataframe(profile_df, width = "stretch")
 
-st.subheader = ("Internship Opportunities")
+st.subheader("Internship Opportunities")
 st.dataframe(jobs_df, width = "stretch")
+
+user_skills = profile_df["skill"].tolist()
+
+match_results = []
+
+for _, job in jobs_df.iterrows():
+    result = calculate_skill_match(user_skills, job["required_skills"])
+
+    match_results.append(
+        {
+            "company": job["company"],
+            "role": job["role"],
+            "match_score": result["match_score"],
+            "matched_skills": result["matched_skills"],
+            "missing_skills": result["missing_skills"],
+        }
+    )
+
+match_df = pd.DataFrame(match_results)
+
+st.subheader("Skill Match Analysis")
+st.dataframe(match_df, width="stretch")
