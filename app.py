@@ -16,7 +16,7 @@ profile_df = pd.read_csv("data/profile.csv")
 jobs_df = pd.read_csv("data/jobs.csv")
 
 st.subheader = ("My Current Skills")
-st.dataframe(profile_df, use_container_width = True)
+st.dataframe(profile_df, width = "stretch")
 
 st.subheader = ("Internship Opportunities")
-st.dataframe(jobs_df, use_container_width = True)
+st.dataframe(jobs_df, width = "stretch")
