@@ -1,0 +1,3 @@
+company,role,location,job_url,deadline,required_skills,preferred_skills,visa_status,cpt_needed,application_status,notes
+Example Company,Software Engineering Intern,San Diego,https://example.com,2026-08-01,"Python, SQL, Git","React, AWS",Unknown,Yes,Not Applied,Sample internship posting
+UCSD Lab,Research Assistant,La Jolla,https://ucsd.edu,2026-07-25,"Python, Pandas, Data Analysis","Machine Learning",Likely OK,Maybe,Interested,Possible on-campus research opportunity
