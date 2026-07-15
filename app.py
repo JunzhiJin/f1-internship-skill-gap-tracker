@@ -58,3 +58,24 @@ match_df = pd.DataFrame(match_results)
 
 st.subheader("Skill Match Analysis")
 st.dataframe(match_df, width="stretch")
+
+st.subheader("Detailed Match Results")
+
+for _,row in match_df.iterrows():
+    st.markdown(f"### {row['company']} - {row['role']}")
+    
+    st.write(f"Match Score: {row["match_score"]}%")
+    st.progress(row["match_score"] / 100)
+    
+    if row["match_score"] >= 70:
+        st.success("Strong Match: You are close to ready for this role.")
+    elif row["match_score"] >= 40:
+        st.warning("Medium Match: You have some important skills, " \
+            "but should improve the missing ones.")
+    else:
+        st.error("Low Match: This role requires more preparation.")
+
+    st.write(f"Matched Skills: {row['matched_skills']}")
+    st.write(f"Missing Skills: {row['missing_skills']}")
+
+    st.divider()
